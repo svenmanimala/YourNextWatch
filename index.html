@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      window.addEventListener(
+        'error',
+        function (event) {
+          if (
+            event &&
+            typeof event.filename === 'string' &&
+            event.filename.indexOf('chrome-extension://') === 0
+          ) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        },
+        true
+      );
+      window.addEventListener(
+        'unhandledrejection',
+        function (event) {
+          var reason = event && event.reason;
+          var msg = reason && typeof reason.message === 'string' ? reason.message : String(reason || '');
+          var stack = reason && typeof reason.stack === 'string' ? reason.stack : '';
+          if (
+            msg.indexOf('WebSocket closed without opened') !== -1 ||
+            stack.indexOf('@vite/client') !== -1
+          ) {
+            event.preventDefault();
+          }
+        },
+        true
+      );
+    </script>
+    <title>YourNextWatch — Personalized Cinema Discovery</title>
+    <meta
+      name="description"
+      content="AI-powered cinema discovery and personalized movie recommendation engine driven by plot and audience review embeddings."
+    />
+    <meta property="og:title" content="YourNextWatch — Personalized Cinema Discovery" />
+    <meta
+      property="og:description"
+      content="AI-powered cinema discovery and personalized movie recommendation engine driven by plot and audience review embeddings."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Kaushan+Script&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#05060A] text-[#F8FAFC] antialiased selection:bg-[#00A3FF]/35 selection:text-[#E0F2FE]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

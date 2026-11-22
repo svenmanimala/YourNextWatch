@@ -1,0 +1,8 @@
+{
+  "name": "YourNextWatch",
+  "description": "AI-powered cinema discovery and personalized movie recommendation engine driven by plot and audience review embeddings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
