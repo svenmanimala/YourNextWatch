@@ -178,7 +178,6 @@ By default, all `/api/*` endpoints run directly inside the Node.js TypeScript en
 ```text
 ├── server.ts                       # Express API server & Vite dev/prod entrypoint (port 3000)
 ├── index.html                      # App HTML entry point & fonts
-├── .env.example                    # Environment variable template
 ├── backend/                        # Optional Python FastAPI ML service
 │   ├── main.py
 │   ├── ml_recommender.py
