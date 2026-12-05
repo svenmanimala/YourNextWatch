@@ -181,16 +181,9 @@ export default function App() {
       setTrendingPage(1);
       setHasMoreTrendingPages(true);
       setCatalogError(null);
-      void fetchTrending(1, false, nextType);
     },
-    [mediaType, fetchTrending]
+    [mediaType]
   );
-
-  useEffect(() => {
-    const q = searchQuery.trim();
-    if (q) return;
-    fetchTrending(1, false, mediaType);
-  }, [mediaType, fetchTrending]);
 
   // Restore shared taste profile links (?share=1&type=...&seeds=...)
   useEffect(() => {
@@ -937,10 +930,12 @@ export default function App() {
               ) : movies.length === 0 ? (
                 <div className="rounded-2xl border border-white/10 bg-[#0B0E17] px-6 py-16 text-center">
                   <p className="font-display text-xl font-bold text-[#F8FAFC]">
-                    No Matching Films Found
+                    {mediaType === 'tv' ? 'No Matching TV Shows Found' : 'No Matching Films Found'}
                   </p>
                   <p className="mt-2 text-sm text-slate-400">
-                    Try searching another movie title, regional language hit, or director.
+                    {mediaType === 'tv'
+                      ? 'Try searching another TV show, anime, regional series, or creator.'
+                      : 'Try searching another movie title, regional language hit, or director.'}
                   </p>
                   <button
                     type="button"

@@ -19,11 +19,13 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
 }) => {
   const [revealDeepDive, setRevealDeepDive] = useState(false);
   const [playingTrailer, setPlayingTrailer] = useState(false);
+  const [backdropFailed, setBackdropFailed] = useState(false);
 
   useEffect(() => {
     setRevealDeepDive(false);
     setPlayingTrailer(false);
-  }, [movie?.id]);
+    setBackdropFailed(false);
+  }, [movie?.id, movie?.backdropUrl]);
 
   useEffect(() => {
     if (!movie) return;
@@ -69,13 +71,16 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
             </button>
 
             {/* Backdrop header */}
-            <div className="relative h-48 sm:h-56 w-full overflow-hidden border-b border-white/10">
-              <img
-                src={movie.backdropUrl}
-                alt={`${movie.title} scene backdrop`}
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover opacity-50"
-              />
+            <div className="relative h-48 sm:h-56 w-full overflow-hidden border-b border-white/10 bg-[#05060A]">
+              {movie.backdropUrl && !backdropFailed && (
+                <img
+                  src={movie.backdropUrl}
+                  alt={`${movie.title} scene backdrop`}
+                  referrerPolicy="no-referrer"
+                  onError={() => setBackdropFailed(true)}
+                  className="h-full w-full object-cover opacity-50"
+                />
+              )}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-[#0B0E17] via-[#0B0E17]/65 to-transparent"

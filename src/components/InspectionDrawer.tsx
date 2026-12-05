@@ -32,6 +32,7 @@ export const InspectionDrawer: React.FC<InspectionDrawerProps> = ({
 }) => {
   const [revealDeepDive, setRevealDeepDive] = useState(false);
   const [showTrailer, setShowTrailer] = useState(false);
+  const [backdropFailed, setBackdropFailed] = useState(false);
 
   const currentMovie =
     selectedMovies.find((m) => m.id === activeMovieId) ?? selectedMovies[0] ?? null;
@@ -39,7 +40,8 @@ export const InspectionDrawer: React.FC<InspectionDrawerProps> = ({
   useEffect(() => {
     setRevealDeepDive(false);
     setShowTrailer(false);
-  }, [currentMovie?.id]);
+    setBackdropFailed(false);
+  }, [currentMovie?.id, currentMovie?.backdropUrl]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -122,13 +124,16 @@ export const InspectionDrawer: React.FC<InspectionDrawerProps> = ({
       {/* Main Seed Review Card */}
       <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#0B0E17] shadow-2xl">
         {/* Backdrop banner */}
-        <div className="relative h-56 sm:h-64 w-full overflow-hidden border-b border-white/10">
-          <img
-            src={currentMovie.backdropUrl}
-            alt={`${currentMovie.title} atmospheric backdrop`}
-            referrerPolicy="no-referrer"
-            className="h-full w-full object-cover opacity-55"
-          />
+        <div className="relative h-56 sm:h-64 w-full overflow-hidden border-b border-white/10 bg-[#05060A]">
+          {currentMovie.backdropUrl && !backdropFailed && (
+            <img
+              src={currentMovie.backdropUrl}
+              alt={`${currentMovie.title} atmospheric backdrop`}
+              referrerPolicy="no-referrer"
+              onError={() => setBackdropFailed(true)}
+              className="h-full w-full object-cover opacity-55"
+            />
+          )}
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-[#0B0E17] via-[#0B0E17]/65 to-black/30"
@@ -333,7 +338,14 @@ export const InspectionDrawer: React.FC<InspectionDrawerProps> = ({
                 <span className="font-mono font-semibold text-[#F8FAFC] tabular-nums">
                   {selectedMovies.length}
                 </span>{' '}
-                {selectedMovies.length === 1 ? 'film' : 'films'} (plot + language + review vectors)
+                {currentMovie.mediaType === 'tv'
+                  ? selectedMovies.length === 1
+                    ? 'show'
+                    : 'shows'
+                  : selectedMovies.length === 1
+                    ? 'film'
+                    : 'films'}{' '}
+                (plot + language + review vectors)
               </p>
               <button
                 type="button"

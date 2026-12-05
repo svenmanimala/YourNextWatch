@@ -469,7 +469,7 @@ export const AnalysisStage: React.FC<AnalysisStageProps> = ({
             </span>
             <span aria-hidden="true" className="text-slate-600">·</span>
             <span className="text-[#38BDF8] font-semibold">
-              {diagnostics ? `${diagnostics.catalog_size} films` : 'Scanning catalog'}
+              {diagnostics ? `${diagnostics.catalog_size} ${itemPlural}` : 'Scanning catalog'}
             </span>
             <span aria-hidden="true" className="text-slate-600">·</span>
             <span className="text-[#FF1E2D] font-semibold">
